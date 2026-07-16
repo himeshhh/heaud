@@ -7,14 +7,6 @@
 ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝
 ```
 
-
-[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org)
-[![License: AGPLv3](https://img.shields.io/badge/License-AGPL_v3-purple.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)](https://pytest.org)
-[![Lint](https://img.shields.io/badge/lint-ruff%20%2B%20mypy%20%2B%20pylint-D7FF64?style=flat)](https://github.com/astral-sh/ruff)
-[![HTTP Client](https://img.shields.io/badge/httpx-0.28+-1f5582?style=flat)](https://www.python-httpx.org/)
-
-
 ## What It Does
 
 - Performs one polite HTTPS request to the URL you provide and inspects the response headers
@@ -47,7 +39,7 @@ just run -- https://github.com
 ```
 
 > [!TIP]
-> This project uses [`just`](https://github.com/casey/just) as a command runner. Type `just` to see all available commands.
+> The project uses [`just`](https://github.com/casey/just) as a command runner. Type `just` to see all available commands.
 >
 > Install: `curl -sSf https://just.systems/install.sh | bash -s -- --to ~/.local/bin`
 
@@ -96,7 +88,7 @@ Followed by a `Recommendations:` block for every non-`ok` finding, with the exac
 
 ## Exit Codes
 
-The scanner returns shell-friendly exit codes so you can wire it into CI:
+The scanner returns shell-friendly exit codes
 
 | Grade | Exit code | Meaning |
 |---|---|---|
@@ -106,25 +98,23 @@ The scanner returns shell-friendly exit codes so you can wire it into CI:
 
 ```bash
 just run -- https://my-deployed-site.com
-if [ $? -gt 1 ]; then exit 1; fi   # fail the build only on F or error
+if [ $? -gt 1 ]; then exit 1; fi
 ```
 
 ## Tooling
 
 ```bash
-just            # list available recipes
+just            # lists available recipes
 just test       # run pytest (11 tests, runs in under a second, network-mocked with respx)
 just lint       # ruff + mypy --strict + pylint
 just format     # yapf
-just run -- <url>  # scan a URL
+just run -- <url>  # scans a URL
 ```
 
 ## Requirements
 
 - **Python 3.13+**, the install script will check.
-- [`uv`](https://github.com/astral-sh/uv), modern Python package manager (auto-installed by `./install.sh`).
-- [`just`](https://github.com/casey/just), command runner (auto-installed by `./install.sh`).
+- [`uv`](https://github.com/astral-sh/uv), modern Python package manager (auto installed by `./install.sh`).
+- [`just`](https://github.com/casey/just), command runner (auto installed by `./install.sh`).
 - A working internet connection at runtime (the scanner makes one real HTTPS request per scan, but the test suite mocks the network with `respx` and runs fully offline).
-
-No compilers, no system libraries. The project is one Python file plus tests.
 
